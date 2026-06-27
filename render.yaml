@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: day-plan
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
