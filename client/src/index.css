@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- backgrounds: simple, soft gradients (light + dark) ------------------ */
+body {
+  margin: 0;
+  color: #1f2421;
+  background:
+    radial-gradient(900px 500px at 100% -10%, #d9ece0 0%, transparent 55%),
+    radial-gradient(800px 460px at -10% 110%, #f4ece1 0%, transparent 55%),
+    #f4f8f5;
+  background-attachment: fixed;
+}
+html.dark body {
+  color: #e9f0eb;
+  background:
+    radial-gradient(900px 520px at 100% -10%, #1c3a2b 0%, transparent 55%),
+    radial-gradient(820px 480px at -10% 110%, #2a2920 0%, transparent 55%),
+    #11201a;
+}
+
+/* ---- component classes (flip under .dark) -------------------------------- */
+@layer components {
+  .card { @apply bg-white/80 backdrop-blur rounded-2xl shadow-soft border border-sage-100 transition-colors; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium transition-all duration-200 active:scale-[.97]; }
+  .btn-primary { @apply btn text-white shadow-soft; background-image: linear-gradient(135deg, #4f7d60 0%, #3c644b 55%, #2f6f63 100%); }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-ghost { @apply btn text-sage-700 hover:bg-sage-100; }
+  .input { @apply w-full rounded-xl border border-sage-200 bg-white px-3.5 py-2.5 outline-none transition focus:border-sage-500 focus:ring-2 focus:ring-sage-200; }
+  .label { @apply block text-sm font-medium text-sage-700 mb-1.5; }
+  .chip { @apply inline-block rounded-full bg-sage-50 text-sage-700 text-sm px-3 py-1 border border-sage-100; }
+}
+html.dark .card { @apply bg-sage-900/55 border-sage-800; }
+html.dark .btn-ghost { @apply text-sage-200 hover:bg-sage-800; }
+html.dark .input { @apply bg-sage-900/50 border-sage-700 text-sage-100 focus:border-sage-400 focus:ring-sage-800; }
+html.dark .label { @apply text-sage-300; }
+html.dark .chip { @apply bg-sage-800/70 text-sage-200 border-sage-700; }
+
+/* ---- animations ---------------------------------------------------------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.9); } 60% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.animate-fade-up { animation: fadeUp .55s ease both; }
+.animate-pop { animation: pop .5s cubic-bezier(.2,.8,.2,1) both; }
+.hover-lift { transition: transform .2s ease, box-shadow .2s ease; }
+.hover-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(31,36,33,.12); }
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-pop { animation: none; }
+}
